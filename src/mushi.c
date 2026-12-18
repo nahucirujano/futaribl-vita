@@ -527,7 +527,7 @@ static void hi_seed(void) {
 static void custom_log(const char *when) {
   int c[5], any = 0; for (int i = 0; i < 5; i++) { c[i] = (int8_t)GB(0x1f127e0 + 0x79 + i); any |= c[i] != 0; }
   dslog("records: custom options at %s: %d %d %d %d %d%s", when, c[0], c[1], c[2], c[3], c[4],
-        any ? " - ON: the game does not save a cleared game (ALL) while a custom option is on" : " (all off)");
+        any ? " - ON: this game will not be recorded" : " (all off)");
 }
 // Test builds only (user, 16-12): options.txt "test_save_custom_clear=on" also keeps a cleared game played with custom
 // options on (the game itself does not save it, see custom_log), so ALL after Spiritual Larsa can be checked. The
@@ -704,6 +704,16 @@ IMPL static void *gls_w(id self, SEL c, int slot) {
 }
 static int rec_keep(id self, int slot, uint32_t *rec, int res);
 IMPL static int sls_w(id self, SEL c, int slot, uint32_t *rec) {
+#if !FUTARI_ADDRS
+  // Release 1.0 (user, 18-12): a game played with any Custom Option on is never recorded, lost or cleared - neither
+  // in our records (HIGHSCORES, in-game HIGH) nor in the game's own table in save.dat. (The iOS game skips only a
+  // cleared game, game+0x3cac4 -> 0x3e920; a lost game, game+0x56710, is saved.) All Stages and Score Attack only;
+  // Boss Rush (byte 0x1f127e0) keeps the game's rules.
+  if (slot >= 1 && slot < NSLOT && !GB(0x1f127e0)) {
+    int any = 0; for (int i = 0; i < 5; i++) any |= GB(0x1f127e0 + 0x79 + i) != 0;
+    if (any) { char sn[48]; slot_name(slot, sn, sizeof sn); dslog("records: %s - not saved: a Custom Option is on", sn); return 0; }
+  }
+#endif
   int res = ((IMPL int (*)(id, SEL, int, uint32_t *))g_sls_orig)(self, c, slot, rec);   // the game's own table too
   return rec_keep(self, slot, rec, res);
 }
