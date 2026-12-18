@@ -12,13 +12,13 @@ The port runs the original iOS game code on the Vita through a custom loader tha
 * **Boss Rush** (Bug Princess 1 and 2) is always available, with no daily limit.
 * **Custom Shop works offline.** Apple's store for this version of the game no longer exists, so the port's own store completes every item at no cost (all modes, Custom Options, Boss Rush...), and *Restore* gives them back on a new save.
 * **60 FPS.** During gameplay the CPU runs at **444 MHz**, an official Vita clock speed (no overclocking plugin needed). Menus run at 333 MHz and go up to 444 MHz while they need it.
-* **YOKO (landscape):**
+* **YOKO (Landscape):**
 
   * Physical controls that move Reco and Palm at the arcade game's own speed, with the values of the arcade / Xbox 360 Black Label, including the slower focused movement.
   * Arcade Focused Shot timing: holding Shot switches to the focused shot / laser after 16 frames, as on the arcade board; a tap fires a normal burst.
   * The playfield is zoomed to fill the screen height during play.
   * **16 side wallpapers** (SELECT + R), plus a menu bezel.
-* **TATE (portrait):** turn the Vita either way (SELECT + L) and play with the touch screen, as on the iPhone, or with buttons: the Vita's stick and d-pad turn with the screen, and a Bluetooth controller works held upright. With buttons, the arcade Focused Shot timing applies too. A portrait bezel is shown above and below the game.
+* **TATE (Portrait):** turn the Vita either way (SELECT + L) and play with the touch screen, as on the iPhone, or with buttons: the Vita's stick and d-pad turn with the screen, and a Bluetooth controller works held upright. With buttons, the arcade Focused Shot timing applies too. A portrait bezel is shown above and below the game.
 * **Options menu** (press SELECT), styled after the Xbox 360 version's controller screen:
 
   * Assign Shot, Bomb, Rapid Shot, Auto Shot and Shot Change to any of × ○ □ △ L R.
@@ -45,7 +45,7 @@ The change takes effect the next time the game starts.
 ### Highscores
 
 * Records are kept **separately for every difficulty, mode and character** (the iOS game keeps only one per mode): 24 for All Stages and 120 for Score Attack (one per stage). They are saved in `ux0:data/futaribl/records.dat`; deleting that file deletes only these records, not your unlocks or settings.
-* **In game, HIGH shows the record of the combination you are playing**: the difficulty, mode and character of All Stages, or the stage too in Score Attack. (The iOS game started every game at 123,456,789.)
+* **In game, HIGH shows the record of the combination you are playing**: the difficulty, mode and character of All Stages, or the stage too in Score Attack.
 * The **HIGHSCORES** screen in the options menu shows the best All Stages score of each combination, Reco and Palm: **L / R** change the difficulty, **Left / Right** the mode. Each row shows the score, where the game ended and the date.
 * **Only the first credit counts.** In this version, continuing starts the score again from 0. A record keeps the score of your first credit and where that credit ended, so **ALL always means a one-credit clear (1CC)**. What you score after continuing is not recorded.
 * Where the game ended uses the arcade ranking's notation: *Stage 1–5*, *S1 Boss … S4 Boss*, *S5 Boss1* (Larsa), *S5 Boss2* (Spiritual Larsa) and *ALL*.
@@ -166,10 +166,10 @@ Mushihimesama Futari Black Label for iOS is an ARMv7 program written in Objectiv
 ## Credits
 
 * **Mushihimesama Futari Black Label / Bug Princess 2 Black Label** © 2006, 2012 CAVE Interactive CO., LTD. All rights reserved. This is an unofficial, non-commercial fan project, not affiliated with or endorsed by CAVE.
-* Game facts used in this port (Highscores notation, arcade speeds and timings) were checked against the arcade/Xbox 360 version 1.5 with Black Label, the *Mushihimesama Futari Official Guidebook* and [shmups.wiki](https://shmups.wiki/library/Mushihimesama_Futari).
+* Game facts used in this port (Highscores notation, arcade speeds and timings) were checked against the arcade/Xbox 360 version 1.5 with Black Label, the *Mushihimesama Futari Black Label X Deathsmiles Mega Black Label Official DVD Guide* and [shmups.wiki](https://shmups.wiki/library/Mushihimesama_Futari).
 * **VitaSDK** and the Vita homebrew community.
 * **vitaGL** by Rinnegatamante.
-* **kubridge** by TheFloW.
+* **kubridge** by bythos14.
 * **stb\_image, stb\_truetype and stb\_image\_write** by Sean Barrett (public domain / MIT).
 * **Fonts:** Liberation Sans Bold (SIL Open Font License) and IPAGothic (IPA Font License); license files are included in the VPK.
 * **touchHLE**, used as a reference to compare the port's behaviour with the original game.
