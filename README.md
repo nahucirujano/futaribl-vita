@@ -1,5 +1,7 @@
 # Mushihimesama Futari Black Label for PlayStation Vita
 
+<img width="4096" height="3072" alt="IMG_20261218_003110" src="https://github.com/user-attachments/assets/c78882a4-0193-46ca-81bd-4c2506ca89f7" />
+
 An unofficial PlayStation Vita port of iOS **Mushihimesama Futari Black Label** (Bug Princess 2 Black Label, CAVE, version 1.0.2).
 
 The port runs the original iOS game code on the Vita through a custom loader that recreates the parts of iOS the game needs. You can play in landscape (YOKO) with physical buttons and side wallpapers, or in portrait (TATE) with the touch screen, just like on the iPhone, or with buttons. It adds an Xbox 360-style options menu with FRAME DELAY, separate highscores for every difficulty, mode and character, the highscore of the chosen combination shown in game, and an optional Unlock All.
